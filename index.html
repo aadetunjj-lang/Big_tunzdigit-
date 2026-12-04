@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BIG TUNZ DIGITAL helps businesses grow through website design, graphic design, digital marketing, social media management and AI automation.">
+<title>BIG TUNZ DIGITAL | Grow Your Business Online</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #071426;
+    --blue: #168cff;
+    --light-blue: #55b5ff;
+    --white: #ffffff;
+    --gray: #aab7c8;
+    --dark: #030912;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    background: rgba(7, 20, 38, 0.97);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 14px;
+    color: #d5deea;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--light-blue);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 620px;
+    padding: 110px 7%;
+    display: flex;
+    align-items: center;
+    background:
+      radial-gradient(circle at 85% 30%, rgba(22,140,255,0.25), transparent 35%),
+      linear-gradient(135deg, #071426, #030912);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--light-blue);
+    border: 1px solid var(--blue);
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 17px;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+    border: 1px solid var(--blue);
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--light-blue);
+}
+
+.btn-outline {
+    background: transparent;
+    margin-left: 10px;
+}
+
+section {
+    padding: 85px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 span {
+    color: var(--blue);
+}
+
+.section-heading p {
+    color: var(--gray);
+}
+
+.about {
+    background: #08172a;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: var(--gray);
+    margin-bottom: 18px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: #0b1b30;
+    border: 1px solid #1c3654;
+    padding: 30px 24px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.service-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: var(--light-blue);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.portfolio {
+    background: #08172a;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portfolio-card {
+    min-height: 190px;
+    padding: 25px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #12365c, #0b1b30);
+    border: 1px solid #1c3654;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+}
+
+.portfolio-card h3 {
+    color: var(--light-blue);
+}
+
+.portfolio-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.why-item {
+    background: #0b1b30;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 3px solid var(--blue);
+}
+
+.why-item h3 {
+    margin-bottom: 8px;
+}
+
+.why-item p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.contact {
+    background: #08172a;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.contact-info h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: var(--gray);
+    margin-bottom: 15px;
+}
+
+.contact-info a {
+    color: var(--light-blue);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    background: #0b1b30;
+    border: 1px solid #28415d;
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--blue);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+form button {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+footer {
+    padding: 30px 7%;
+    background: #030912;
+    text-align: center;
+    color: var(--gray);
+    border-top: 1px solid #1c3654;
+}
+
+footer span {
+    color: var(--blue);
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    background: #20c76a;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 40px;
+    font-weight: bold;
+    z-index: 999;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 800px) {
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: #071426;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 1px solid #1c3654;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .services-grid,
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 85px 6%;
+        min-height: 560px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .services-grid,
+    .portfolio-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .btn {
+        padding: 12px 17px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#home" class="logo">BIG TUNZ <span>DIGITAL</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">CREATIVE DIGITAL SOLUTIONS</div>
+
+        <h1>We Help Businesses <span>Grow Digitally.</span></h1>
+
+        <p>
+            Welcome to BIG TUNZ DIGITAL. We help businesses build
+            a strong online presence through creative designs,
+            professional websites and smart digital solutions.
+        </p>
+
+        <a href="#services" class="btn">Explore Our Services</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-heading">
+        <h2>About <span>Us</span></h2>
+        <p>Discover what makes BIG TUNZ DIGITAL different.</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            BIG TUNZ DIGITAL is a digital solutions brand focused on
+            helping individuals, entrepreneurs and businesses grow
+            in today's digital world.
+        </p>
+
+        <p>
+            We combine creativity, technology and practical digital
+            skills to help businesses reach more people, improve
+            their visibility and present their brands professionally.
+        </p>
+
+        <p>
+            Our goal is simple: to provide useful digital solutions
+            that help businesses move forward.
+        </p>
+    </div>
+</section>
+
+<section id="services">
+    <div class="section-heading">
+        <h2>Our <span>Services</span></h2>
+        <p>Digital solutions designed to move your business forward.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">💻</div>
+            <h3>Website Design</h3>
+            <p>
+                Professional, attractive and mobile-friendly websites
+                that help businesses establish their online presence.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>
+                Creative flyers, posters, banners, social media
+                designs and other visual materials for your brand.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>Social Media Management</h3>
+            <p>
+                Content planning, page management and strategies
+                to help businesses build an active online community.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📈</div>
+            <h3>Digital Marketing</h3>
+            <p>
+                Digital marketing strategies designed to improve
+                brand visibility and attract potential customers.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🤖</div>
+            <h3>AI Tools & Automation</h3>
+            <p>
+                Practical AI tools and automation solutions that
+                help simplify repetitive business tasks.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚀</div>
+            <h3>Digital Consultation</h3>
+            <p>
+                Guidance to help individuals and businesses
+                understand and use digital opportunities effectively.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+    <div class="section-heading">
+        <h2>Our <span>Portfolio</span></h2>
+        <p>A space to showcase our creative work and projects.</p>
+    </div>
+
+    <div class="portfolio-grid">
+        <div class="portfolio-card">
+            <h3>Website Projects</h3>
+            <p>Website design and development.</p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Graphic Design</h3>
+            <p>Creative brand visuals and promotional designs.</p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Digital Solutions</h3>
+            <p>Technology and digital business solutions.</p>
+        </div>
+    </div>
+</section>
+
+<section id="why-us">
+    <div class="section-heading">
+        <h2>Why Choose <span>Us?</span></h2>
+        <p>Our approach to helping your business grow.</p>
+    </div>
+
+    <div class="why-grid">
+        <div class="why-item">
+            <h3>Creative Thinking</h3>
+            <p>We approach every project with creativity and attention to detail.</p>
+        </div>
+
+        <div class="why-item">
+            <h3>Customer Focus</h3>
+            <p>We aim to understand your needs and provide relevant solutions.</p>
+        </div>
+
+        <div class="why-item">
+            <h3>Modern Solutions</h3>
+            <p>We make use of modern digital tools and technologies.</p>
+        </div>
+
+        <div class="why-item">
+            <h3>Commitment to Quality</h3>
+            <p>We focus on delivering professional and useful digital work.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-heading">
+        <h2>Contact <span>Us</span></h2>
+        <p>Let's discuss how we can help your business.</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+        <div class="contact-info">
+            <h3>Let's Work Together</h3>
+
+            <p>
+                Have a project in mind? Need a website, graphic design
+                or digital marketing support? Get in touch with us.
+            </p>
+
+            <p><strong>Email:</strong><br>
+                <a href="mailto:bigtunzmedia@gmail.com">
+                    bigtunzmedia@gmail.com
+                </a>
+            </p>
+
+            <p><strong>Business:</strong><br>BIG TUNZ DIGITAL</p>
+        </div>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <input type="text" id="subject" placeholder="Subject" required>
+
+            <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© <span id="year"></span> BIG TUNZ DIGITAL. All Rights Reserved.</p>
+    <p>Creative Solutions. Digital Growth.</p>
+</footer>
+
+<a href="#" class="whatsapp" id="whatsappLink" target="_blank" rel="noopener">
+    WhatsApp Us
+</a>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", function() {
+    navigation.classList.toggle("active");
+
+    const isOpen = navigation.classList.contains("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll("#navigation a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navigation.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Contact form: opens the visitor's email app.
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const recipient = "bigtunzmedia@gmail.com";
+
+    const body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message;
+
+    const mailLink =
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailLink;
+});
+
+// Replace this with the owner's WhatsApp number.
+// Use country code and number without the leading zero.
+const whatsappNumber = "2348166448537";
+
+document.getElementById("whatsappLink").href =
+    "https://wa.me/" + whatsappNumber;
+</script>
+
+</body>
+</html>
